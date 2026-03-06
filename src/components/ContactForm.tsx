@@ -3,19 +3,45 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Send, CheckCircle2 } from "lucide-react";
+import { Turnstile } from "@marsidev/react-turnstile";
 
 export function ContactForm() {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSubmitted, setIsSubmitted] = useState(false);
+    const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+    const [error, setError] = useState<string | null>(null);
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setIsSubmitting(true);
-        // Simulate API call
-        setTimeout(() => {
+        setError(null);
+
+        if (!turnstileToken) {
+            setError("Por favor, completa el captcha de seguridad.");
             setIsSubmitting(false);
-            setIsSubmitted(true);
-        }, 1500);
+            return;
+        }
+
+        const formData = new FormData(e.currentTarget);
+        formData.append("turnstileToken", turnstileToken);
+
+        try {
+            const response = await fetch('/api/contact', {
+                method: 'POST',
+                body: formData,
+            });
+
+            if (response.ok) {
+                setIsSubmitted(true);
+            } else {
+                const data = await response.json();
+                setError(data.error || "Ocurrió un error al enviar el mensaje. Por favor, inténtalo de nuevo.");
+            }
+        } catch {
+            setError("Ocurrió un error al enviar el mensaje. Por favor, inténtalo de nuevo.");
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     if (isSubmitted) {
@@ -48,12 +74,16 @@ export function ContactForm() {
             <div className="absolute inset-0 bg-gradient-to-br from-brand-blue-50/50 to-transparent rounded-2xl" />
 
             <form onSubmit={handleSubmit} className="relative z-10 space-y-6">
+                {/* Honeypot field */}
+                <input type="text" name="bot_field" className="opacity-0 absolute -z-10" tabIndex={-1} autoComplete="off" />
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                         <label htmlFor="name" className="block text-sm font-semibold text-gray-700 mb-1.5">Nombre completo *</label>
                         <input
                             type="text"
                             id="name"
+                            name="name"
                             required
                             className="w-full rounded-lg bg-gray-50 border border-gray-300 focus:border-brand-blue-500 focus:ring-1 focus:ring-brand-blue-500 px-4 py-3 text-gray-900 placeholder-gray-400 transition-colors outline-none"
                             placeholder="Ej: Laura García"
@@ -64,6 +94,7 @@ export function ContactForm() {
                         <input
                             type="tel"
                             id="phone"
+                            name="phone"
                             required
                             className="w-full rounded-lg bg-gray-50 border border-gray-300 focus:border-brand-blue-500 focus:ring-1 focus:ring-brand-blue-500 px-4 py-3 text-gray-900 placeholder-gray-400 transition-colors outline-none"
                             placeholder="+34 600 000 000"
@@ -77,6 +108,7 @@ export function ContactForm() {
                         <input
                             type="email"
                             id="email"
+                            name="email"
                             required
                             className="w-full rounded-lg bg-gray-50 border border-gray-300 focus:border-brand-blue-500 focus:ring-1 focus:ring-brand-blue-500 px-4 py-3 text-gray-900 placeholder-gray-400 transition-colors outline-none"
                             placeholder="laura@empresa.com"
@@ -87,6 +119,7 @@ export function ContactForm() {
                         <input
                             type="text"
                             id="company"
+                            name="company"
                             className="w-full rounded-lg bg-gray-50 border border-gray-300 focus:border-brand-blue-500 focus:ring-1 focus:ring-brand-blue-500 px-4 py-3 text-gray-900 placeholder-gray-400 transition-colors outline-none"
                             placeholder="Nombre de tu empresa"
                         />
@@ -97,6 +130,7 @@ export function ContactForm() {
                     <label htmlFor="service" className="block text-sm font-semibold text-gray-700 mb-1.5">Servicio de interés *</label>
                     <select
                         id="service"
+                        name="service"
                         required
                         className="w-full rounded-lg bg-gray-50 border border-gray-300 focus:border-brand-blue-500 focus:ring-1 focus:ring-brand-blue-500 px-4 py-3 text-gray-900 transition-colors outline-none appearance-none"
                         defaultValue=""
@@ -114,10 +148,24 @@ export function ContactForm() {
                     <label htmlFor="message" className="block text-sm font-semibold text-gray-700 mb-1.5">¿En qué podemos ayudarte?</label>
                     <textarea
                         id="message"
+                        name="message"
                         rows={4}
                         className="w-full rounded-lg bg-gray-50 border border-gray-300 focus:border-brand-blue-500 focus:ring-1 focus:ring-brand-blue-500 px-4 py-3 text-gray-900 placeholder-gray-400 transition-colors outline-none resize-y"
                         placeholder="Cuéntanos brevemente cuáles son los desafíos actuales de tus procesos operativos..."
                     ></textarea>
+                </div>
+
+                {error && <div className="text-red-500 text-sm font-medium">{error}</div>}
+
+                <div className="flex justify-center my-4">
+                    <Turnstile
+                        siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA'} // Fallback testing key to avoid crashing if env is missing locally
+                        onSuccess={(token) => setTurnstileToken(token)}
+                        onError={() => setError("Error al cargar el captcha, por favor recarga la página.")}
+                        options={{
+                            theme: 'light'
+                        }}
+                    />
                 </div>
 
                 <button

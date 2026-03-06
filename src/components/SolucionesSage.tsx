@@ -25,7 +25,7 @@ export function SolucionesSage() {
                             {SOLUCIONES_SAGE.product}
                         </h2>
                         <h3 className="text-xl text-brand-blue-600 font-bold mb-6">
-                            "{SOLUCIONES_SAGE.focus}"
+                            &quot;{SOLUCIONES_SAGE.focus}&quot;
                         </h3>
                         <p className="text-gray-600 font-medium text-lg leading-relaxed bg-white border border-gray-100 p-6 rounded-2xl shadow-sm mb-8">
                             {SOLUCIONES_SAGE.valueProp}

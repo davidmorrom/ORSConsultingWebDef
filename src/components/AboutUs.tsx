@@ -70,7 +70,7 @@ export function AboutUs() {
                                 </div>
                                 <div className="col-span-2 pt-6 border-t border-gray-100">
                                     <blockquote className="text-gray-600 italic">
-                                        "La verdadera transformación digital no es tener más herramientas, sino hacer que las herramientas trabajen de forma inteligente para tu equipo."
+                                        &quot;La verdadera transformación digital no es tener más herramientas, sino hacer que las herramientas trabajen de forma inteligente para tu equipo.&quot;
                                     </blockquote>
                                 </div>
                             </div>

@@ -1,0 +1,28 @@
+[0m[0m
+[0m[4mC:\Users\Administrador\Documents\Antigravity\ORSConsultingWeb\src\app\casos-de-exito\page.tsx[24m[0m
+[0m  [2m2:10[22m  [33mwarning[39m  'TrustPartners' is defined but never used  [2m@typescript-eslint/no-unused-vars[22m[0m
+[0m[0m
+[0m[4mC:\Users\Administrador\Documents\Antigravity\ORSConsultingWeb\src\app\consultar-solucion\page.tsx[24m[0m
+[0m  [2m3:38[22m  [33mwarning[39m  'ArrowLeft' is defined but never used  [2m@typescript-eslint/no-unused-vars[22m[0m
+[0m  [2m3:49[22m  [33mwarning[39m  'Building2' is defined but never used  [2m@typescript-eslint/no-unused-vars[22m[0m
+[0m  [2m4:8[22m   [33mwarning[39m  'Link' is defined but never used       [2m@typescript-eslint/no-unused-vars[22m[0m
+[0m[0m
+[0m[4mC:\Users\Administrador\Documents\Antigravity\ORSConsultingWeb\src\components\AboutUs.tsx[24m[0m
+[0m  [2m73:41[22m   [31merror[39m  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  [2mreact/no-unescaped-entities[22m[0m
+[0m  [2m73:185[22m  [31merror[39m  `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  [2mreact/no-unescaped-entities[22m[0m
+[0m[0m
+[0m[4mC:\Users\Administrador\Documents\Antigravity\ORSConsultingWeb\src\components\CasosDeExito.tsx[24m[0m
+[0m  [2m6:45[22m  [33mwarning[39m  'Briefcase' is defined but never used  [2m@typescript-eslint/no-unused-vars[22m[0m
+[0m[0m
+[0m[4mC:\Users\Administrador\Documents\Antigravity\ORSConsultingWeb\src\components\ContactForm.tsx[24m[0m
+[0m  [2m40:18[22m  [33mwarning[39m  'err' is defined but never used  [2m@typescript-eslint/no-unused-vars[22m[0m
+[0m[0m
+[0m[4mC:\Users\Administrador\Documents\Antigravity\ORSConsultingWeb\src\components\SolucionesSage.tsx[24m[0m
+[0m   [2m4:24[22m  [33mwarning[39m  'ShieldCheck' is defined but never used                          [2m@typescript-eslint/no-unused-vars[22m[0m
+[0m   [2m4:37[22m  [33mwarning[39m  'TrendingUp' is defined but never used                           [2m@typescript-eslint/no-unused-vars[22m[0m
+[0m   [2m4:49[22m  [33mwarning[39m  'Presentation' is defined but never used                         [2m@typescript-eslint/no-unused-vars[22m[0m
+[0m  [2m28:29[22m  [31merror[39m    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  [2mreact/no-unescaped-entities[22m[0m
+[0m  [2m28:53[22m  [31merror[39m    `"` can be escaped with `&quot;`, `&ldquo;`, `&#34;`, `&rdquo;`  [2mreact/no-unescaped-entities[22m[0m
+[0m[0m
+[0m[31m[1m✖ 13 problems (4 errors, 9 warnings)[22m[39m[0m
+[0m[31m[1m[22m[39m[0m
